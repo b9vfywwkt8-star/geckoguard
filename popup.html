@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>GeckoGuard — Solana Companion</title>
+<style>
+  :root { --bg:#070b14; --card:#0f172a; --border:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#22d3ee; --green:#34d399; --amber:#fbbf24; --red:#fb7185; }
+  body { margin:0; width:380px; background:var(--bg); color:var(--text); font-family:Inter,system-ui,-apple-system,sans-serif; padding:14px; box-sizing:border-box; }
+  .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  h1 { margin:0; font-size:16px; color:#fff; }
+  .pill { font-size:11px; padding:3px 8px; border-radius:999px; background:#083344; color:var(--accent); border:1px solid #155e75; }
+  .row { display:flex; gap:6px; margin-bottom:10px; }
+  input { flex:1; background:#020617; color:var(--text); border:1px solid #334155; border-radius:8px; padding:8px; font-size:12px; }
+  button { background:linear-gradient(135deg,#0891b2,#2563eb); color:#fff; border:none; border-radius:8px; padding:8px 12px; font-size:12px; font-weight:600; cursor:pointer; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:10px; margin-bottom:10px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+  .stat { background:#020617; border:1px solid var(--border); border-radius:8px; padding:8px; }
+  .lbl { font-size:10px; color:var(--muted); text-transform:uppercase; }
+  .val { font-size:14px; font-weight:700; margin-top:2px; }
+  .ok { color:var(--green); } .warn { color:var(--amber); } .bad { color:var(--red); }
+  .pool { display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid var(--border); font-size:12px; cursor:pointer; }
+  .pool:last-child { border-bottom:none; }
+  .note { font-size:11px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="top">
+    <h1>GeckoGuard</h1>
+    <span class="pill">CoinGecko + Solana RPC</span>
+  </div>
+  <div class="row">
+    <input id="mintInput" placeholder="Paste Solana SPL mint (or auto-detect tab)..." />
+    <button id="auditBtn">Audit</button>
+  </div>
+  <div id="auditCard" class="card">
+    <div id="auditStatus" class="note">Enter a Solana SPL mint or click a trending pool below for instant safety + CoinGecko telemetry.</div>
+    <div id="auditBody"></div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <strong style="font-size:12px;">Live Solana Trending Pools (CoinGecko)</strong>
+      <span id="solPrice" class="note">SOL: ...</span>
+    </div>
+    <div id="trendingList" class="note">Loading live pools...</div>
+  </div>
+  <div class="note" style="text-align:center;">Read-only consumer safety companion · Zero wallet custody or trading</div>
+  <script src="popup.js"></script>
+</body>
+</html>
